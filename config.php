@@ -1,7 +1,7 @@
 <?php
 define('APP_NAME', 'Nexa Workspace');
 define('BASE_URL', '/advanced_management_dashboard'); // must match your htdocs folder name
-
+define('GITHUB_URL', 'https://github.com/maru2ayene/advanced_management_dashboard');
 define('DB_HOST', '127.0.0.1');
 define('DB_NAME', 'advanced_dashboard');
 define('DB_USER', 'root');
@@ -61,7 +61,7 @@ function verify_csrf(): void {
     $sent = $_POST['csrf'] ?? '';
     if (!is_string($sent) || $sent === '' || !hash_equals($_SESSION['csrf'] ?? '', $sent)) {
         http_response_code(419);
-        exit('Invalid or expired form token. Go back, refresh and try again.');
+        exit(t('Invalid or expired form token. Go back, refresh and try again.'));
     }
 }
 
@@ -78,7 +78,7 @@ function require_roles(array $roles): void {
     require_login();
     if (!in_array(current_user()['role'] ?? '', $roles, true)) {
         http_response_code(403);
-        exit('<h2>403 - Access denied</h2><p>Your role does not have permission to view this page.</p><a href="' . e(url('dashboard.php')) . '">Back to dashboard</a>');
+        exit('<h2>' . e(t('403 - Access denied')) . '</h2><p>' . e(t('Your role does not have permission to view this page.')) . '</p><a href="' . e(url('dashboard.php')) . '">' . e(t('Back to dashboard')) . '</a>');
     }
 }
 
@@ -103,3 +103,6 @@ function flash(?string $message = null, string $type = 'success') {
 function can_manage(): bool {
     return in_array(current_user()['role'] ?? '', ['Super Administrator', 'Administrator', 'Manager'], true);
 }
+
+// English / Amharic language support
+require_once __DIR__ . '/includes/i18n.php';

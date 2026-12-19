@@ -20,6 +20,15 @@ A PHP 8 + MySQL management dashboard starter for XAMPP. It includes authenticati
    - Password: `Admin@123`
 8. Change the demo password immediately in **My Profile**.
 
+## Languages (English / አማርኛ)
+
+The dashboard is available in English and Amharic. Use the **EN | አማ** switch in the top bar (or on the sign-in page). The choice is remembered in the browser.
+
+- `includes/i18n.php` contains the language logic (`lang()`, `t()`, language switch).
+- `includes/lang/am.php` contains all Amharic translations. The English text is the key, the Amharic text is the value.
+- To translate new text: add the English text and its Amharic version to `includes/lang/am.php`. Fixed text in pages is translated automatically; text built in PHP with variables should use `t('Text with %s', $value)`.
+- To add another language, add its code to `SUPPORTED_LANGS` in `includes/i18n.php` and create a dictionary file for it.
+
 ## Important configuration
 If you put the project in a folder with a different name, update `BASE_URL` in `config.php`. Keep uploaded files inside `uploads/`; do not expose sensitive files in a public production folder. This starter stores file metadata in MySQL and allows each user to download only their own uploads.
 

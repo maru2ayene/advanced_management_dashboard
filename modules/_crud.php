@@ -43,7 +43,7 @@ function render_crud(array $cfg): void {
         $id     = (int)($_POST['id'] ?? 0);
 
         if ($action === 'delete') {
-            if (!can_manage()) { http_response_code(403); exit('Permission denied'); }
+            if (!can_manage()) { http_response_code(403); exit(t('Permission denied')); }
             try {
                 $st = $pdo->prepare("DELETE FROM `$table` WHERE id=?");
                 $st->execute([$id]);
@@ -57,8 +57,8 @@ function render_crud(array $cfg): void {
             $values = [];
             foreach ($fields as $key => $meta) {
                 $v = trim((string)($_POST[$key] ?? ''));
-                if (($meta['required'] ?? false) && $v === '') $errors[] = $meta['label'] . ' is required.';
-                if (($meta['type'] ?? '') === 'number' && $v !== '' && !is_numeric($v)) $errors[] = $meta['label'] . ' must be numeric.';
+                if (($meta['required'] ?? false) && $v === '') $errors[] = t('%s is required.', t($meta['label']));
+                if (($meta['type'] ?? '') === 'number' && $v !== '' && !is_numeric($v)) $errors[] = t('%s must be numeric.', t($meta['label']));
                 $values[$key] = $v === '' ? null : $v;
             }
 
@@ -114,7 +114,7 @@ function render_crud(array $cfg): void {
     $rows = $pdo->query("SELECT * FROM `$table` ORDER BY id DESC LIMIT 200")->fetchAll();
     require __DIR__ . '/../includes/header.php';
     ?>
-    <div class="module-head"><div><p class="eyebrow">WORKSPACE MODULE</p><h1><?= e($title) ?></h1><p>Manage <?= e(strtolower($title)) ?> records from one place.</p></div></div>
+    <div class="module-head"><div><p class="eyebrow">WORKSPACE MODULE</p><h1><?= e($title) ?></h1><p><?= e(t('Manage %s records from one place.', lang() === 'am' ? t($title) : strtolower($title))) ?></p></div></div>
 
     <?php if (isset($_GET['saved'])): ?><div class="alert success">Record saved successfully.</div>
     <?php elseif (isset($_GET['deleted'])): ?><div class="alert success">Record deleted.</div><?php endif; ?>
@@ -133,7 +133,7 @@ function render_crud(array $cfg): void {
             $type = $meta['type'] ?? 'text';
         ?>
           <div class="field <?= ($meta['wide'] ?? false) ? 'full-span' : '' ?>">
-            <label><?= e($meta['label']) ?><?= $req ? ' *' : '' ?></label>
+            <label><?= e(t($meta['label'])) ?><?= $req ? ' *' : '' ?></label>
 
             <?php if (isset($fkMap[$key])):
                 [$ft, $fl] = $fkMap[$key];
@@ -173,12 +173,12 @@ function render_crud(array $cfg): void {
 
     <div class="panel">
       <div class="panel-heading">
-        <div><h2>All <?= e($title) ?></h2><p class="muted"><?= count($rows) ?> most recent records</p></div>
+        <div><h2><?= e(t('All %s', t($title))) ?></h2><p class="muted"><?= e(t('%d most recent records', count($rows))) ?></p></div>
         <input class="search-input" data-filter="#records" placeholder="Search this table...">
       </div>
       <div class="table-wrap">
         <table id="records">
-          <thead><tr><th>#</th><?php foreach ($fields as $meta): ?><th><?= e($meta['label']) ?></th><?php endforeach; ?><th>Actions</th></tr></thead>
+          <thead><tr><th>#</th><?php foreach ($fields as $meta): ?><th><?= e(t($meta['label'])) ?></th><?php endforeach; ?><th>Actions</th></tr></thead>
           <tbody>
           <?php foreach ($rows as $r): ?>
             <tr>
