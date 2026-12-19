@@ -1,0 +1,1 @@
+</section><footer class="footer"><span>© <?=date('Y')?> Nexa Workspace</span><span>Built for clarity. Designed for productivity.</span></footer></main></div><div id="toast" class="toast"></div><script src="https://unpkg.com/lucide@latest"></script><script src="<?=url('assets/app.js')?>"></script></body></html>

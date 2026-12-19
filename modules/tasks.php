@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/_crud.php';
+render_crud(['title'=>'Tasks','table'=>'tasks','fields'=>['title'=>['label'=>'Task title', 'required'=>true], 'description'=>['label'=>'Description', 'type'=>'textarea', 'wide'=>true], 'project_id'=>['label'=>'Project ID', 'type'=>'number'], 'assigned_to'=>['label'=>'Assigned user ID', 'type'=>'number'], 'created_by'=>['label'=>'Created by user ID', 'type'=>'number', 'required'=>true], 'status'=>['label'=>'Kanban stage', 'type'=>'select', 'options'=>['To Do', 'In Progress', 'Review', 'Completed']], 'priority'=>['label'=>'Priority', 'type'=>'select', 'options'=>['Low', 'Medium', 'High', 'Urgent']], 'due_date'=>['label'=>'Deadline', 'type'=>'date']]]);

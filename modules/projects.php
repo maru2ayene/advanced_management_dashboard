@@ -1,0 +1,3 @@
+<?php
+require_once __DIR__.'/_crud.php';
+render_crud(['title'=>'Projects','table'=>'projects','fields'=>['name'=>['label'=>'Project name', 'required'=>true], 'description'=>['label'=>'Description', 'type'=>'textarea', 'wide'=>true], 'priority'=>['label'=>'Priority', 'type'=>'select', 'options'=>['Low', 'Medium', 'High', 'Urgent']], 'status'=>['label'=>'Status', 'type'=>'select', 'options'=>['Pending', 'In Progress', 'Completed', 'On Hold', 'Cancelled']], 'progress'=>['label'=>'Progress (%)', 'type'=>'number'], 'start_date'=>['label'=>'Start date', 'type'=>'date'], 'due_date'=>['label'=>'Deadline', 'type'=>'date'], 'owner_id'=>['label'=>'Owner user ID', 'type'=>'number', 'required'=>true]]]);
